@@ -1,56 +1,56 @@
 # Sistem E-Voting Pemira
 
-## 1. Tajuk Projek & Ringkasan
+## 1. Judul Proyek & Ringkasan
 **Sistem E-Voting Pemilihan Raya (Pemira)**
-Projek ini adalah sebuah sistem pengundian atas talian (e-voting) yang direka bagi memudah cara proses Pemilihan Raya Mahasiswa (Pemira). Melalui platform ini, mahasiswa dapat melakukan proses verifikasi yang telus, memilih calon wakil dari pelbagai program pengajian secara tepat, serta melihat perkembangan undian menerusi perwakilan graf yang sentiasa dikemas kini.
+Proyek ini adalah sebuah sistem pemungutan suara *online* (e-voting) yang dirancang untuk mempermudah proses Pemilihan Raya Mahasiswa (Pemira). Melalui platform ini, mahasiswa dapat melakukan proses verifikasi yang transparan, memilih calon perwakilan dari berbagai program studi secara akurat, serta memantau perkembangan perolehan suara melalui representasi grafik yang selalu diperbarui.
 
 ## 2. Teknologi yang Digunakan (Tech Stack)
-- **Frontend**: Blade Templating, Tailwind CSS, Laravel Livewire v3 (Real-time reactivity)
+- **Frontend**: Blade Template Engine, Tailwind CSS, Laravel Livewire v3 (*Real-time reactivity*)
 - **Backend**: PHP 8.2+, Laravel v11.9
-- **Panel Pentadbiran**: Filament v3.2 (Membina Panel CMS yang berkuasa)
-- **Pangkalan Data**: MySQL atau SQLite
+- **Panel Administrasi**: Filament v3.2 (Membangun Panel CMS yang handal)
+- **Database**: MySQL atau SQLite
 
-## 3. Ciri-Ciri Utama & Logik Perniagaan
-- **Pengesahan Pengundi / Mahasiswa**: Pelajar mengesahkan identiti menerusi proses Log Masuk sebelum diizinkan mengundi berdasarkan NPM.
-- **Pengundian Terkawal Mengikut Segmen**: Senarai calon ditapis mengikut jenis jawatan / Prodi bagi memelihara hak mengundi yang relevan (`/menuvote/{prodi}`, `/vote/{jenis_pemilihan}`).
-- **Keselamatan Pendaftaran Undi**: Penyimpanan data pemilihan individu (melalui logik `VoteController`) bagi mencegah undian berganda.
-- **Papan Pemuka Keputusan Langsung (Live Chart)**: Menggunakan teknologi Laravel Livewire (`PresmaLiveChart`) bagi mempamerkan graf pemeringkatan hasil kutipan suara (voting tally) secara "real-time" di `/hasilvote`.
+## 3. Fitur Utama & Logika Bisnis
+- **Otentikasi Pemilih / Mahasiswa**: Pelajar memverifikasi identitas melalui proses Login sebelum diizinkan memilih berdasarkan NPM.
+- **Pemungutan Suara Terkontrol Berdasarkan Segmen**: Daftar calon (*Paslon*) difilter menurut jenis jabatan / Prodi untuk memastikan hak pilih yang relevan (`/menuvote/{prodi}`, `/vote/{jenis_pemilihan}`).
+- **Keamanan Pendaftaran Suara**: Penyimpanan data pemilihan individu (melalui logika `VoteController`) untuk mencegah pemilihan ganda.
+- **Dashboard Hasil *Real-Time* (Live Chart)**: Menggunakan teknologi Laravel Livewire (`PresmaLiveChart`) untuk menampilkan grafik peringkat hasil perolehan suara secara langsung di `/hasilvote`.
 
-## 4. Struktur Direktori Projek
-- `app/Http/Controllers/`: Pemproses interaksi web asas seperti pendaftaran (*AuthController*), pilihan (*MenuVoteController*, *PaslonController*), dan kemasukan undi (*VoteController*).
-- `app/Livewire/`: Mengandungi modul-modul interaktif *Livewire* seperti pengawalan pemaparan Live Chart pengundian.
-- `routes/web.php`: Fail tetapan bagi mengurus laluan pautan portal awam dan mengundi.
-- `composer.json`: Konfigurasi dependensi seperti `filament/filament` bagi kawalan belakang (backend administration).
+## 4. Struktur Direktori Proyek
+- `app/Http/Controllers/`: Memproses interaksi web dasar seperti autentikasi (*AuthController*), seleksi kandidat (*MenuVoteController*, *PaslonController*), dan input suara (*VoteController*).
+- `app/Livewire/`: Berisi modul-modul interaktif *Livewire* seperti pengontrolan tampilan Live Chart perolehan suara.
+- `routes/web.php`: File pengaturan untuk mengelola rute portal publik dan halaman *voting*.
+- `composer.json`: Konfigurasi *dependencies* seperti `filament/filament` untuk kontrol manajemen *backend* (admin).
 
-## 5. Panduan Pemasangan & Cara Menjalankan Projek
-Untuk menjalankan dan menguji sistem di komputer pelayan persendirian:
+## 5. Panduan Instalasi & Cara Menjalankan Proyek
+Untuk menjalankan dan menguji sistem di server pengembangan:
 
-1. **Persediaan Vendor & Pakej**:
+1. **Persiapan *Dependencies* & *Package***:
    ```bash
    composer install
    npm install
    ```
-2. **Fail Persekitaran (.env)**:
-   Salin `env.example` ke `.env` dan konfigurasikan sistem pangkalan data anda (Contoh: isikan kelayakan MySQL).
+2. **File *Environment* (.env)**:
+   Salin `env.example` ke `.env` dan konfigurasikan sistem database Anda (Contoh: isikan kredensial MySQL).
    ```bash
    cp .env.example .env
    ```
-3. **Penyelarasan Pangkalan Data**:
+3. **Penyelarasan Database (Migration)**:
    ```bash
    php artisan key:generate
    php artisan migrate
    ```
-4. **Pembangunan Aset Tambahan & Server**:
-   Sediakan Filament (jika diperlukan) dan jalankan:
+4. **Build Aset Tambahan & Server**:
+   Siapkan Filament (jika diperlukan) dan jalankan:
    ```bash
    npm run dev
    php artisan serve
    ```
 
-## 6. Endpoint API / Skema Pangkalan Data
-Antara rute interaksi khusus bagi pengguna e-voting:
-- `GET /login`, `POST /login` : Sistem Pengesahan NPM/Pelajar
-- `GET /menuvote/{prodi}` : Menuju ke profil pengundian kategori prodi
-- `GET /vote/{jenis_pemilihan}` : Paparan calon bagi suatu jawatan
-- `POST /vote/{npm}` : Mengunci/menghantar (Submit) undian yang direkodkan ke DB.
-- `GET /hasilvote` : Halaman interaktif siaran graf hasil kutipan keputusan langsung.
+## 6. Endpoint API / Skema Database
+Beberapa rute (*routes*) interaksi khusus bagi pengguna e-voting:
+- `GET /login`, `POST /login` : Sistem Otentikasi NPM/Mahasiswa
+- `GET /menuvote/{prodi}` : Menuju ke profil pemungutan suara kategori prodi
+- `GET /vote/{jenis_pemilihan}` : Tampilan calon (*paslon*) untuk suatu jabatan
+- `POST /vote/{npm}` : Mengunci dan mengirim (Submit) pilihan suara yang dicatat ke database.
+- `GET /hasilvote` : Halaman interaktif siaran grafik hasil perolehan suara secara langsung.
