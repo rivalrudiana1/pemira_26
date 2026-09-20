@@ -1,66 +1,56 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem E-Voting Pemira
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Tajuk Projek & Ringkasan
+**Sistem E-Voting Pemilihan Raya (Pemira)**
+Projek ini adalah sebuah sistem pengundian atas talian (e-voting) yang direka bagi memudah cara proses Pemilihan Raya Mahasiswa (Pemira). Melalui platform ini, mahasiswa dapat melakukan proses verifikasi yang telus, memilih calon wakil dari pelbagai program pengajian secara tepat, serta melihat perkembangan undian menerusi perwakilan graf yang sentiasa dikemas kini.
 
-## About Laravel
+## 2. Teknologi yang Digunakan (Tech Stack)
+- **Frontend**: Blade Templating, Tailwind CSS, Laravel Livewire v3 (Real-time reactivity)
+- **Backend**: PHP 8.2+, Laravel v11.9
+- **Panel Pentadbiran**: Filament v3.2 (Membina Panel CMS yang berkuasa)
+- **Pangkalan Data**: MySQL atau SQLite
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 3. Ciri-Ciri Utama & Logik Perniagaan
+- **Pengesahan Pengundi / Mahasiswa**: Pelajar mengesahkan identiti menerusi proses Log Masuk sebelum diizinkan mengundi berdasarkan NPM.
+- **Pengundian Terkawal Mengikut Segmen**: Senarai calon ditapis mengikut jenis jawatan / Prodi bagi memelihara hak mengundi yang relevan (`/menuvote/{prodi}`, `/vote/{jenis_pemilihan}`).
+- **Keselamatan Pendaftaran Undi**: Penyimpanan data pemilihan individu (melalui logik `VoteController`) bagi mencegah undian berganda.
+- **Papan Pemuka Keputusan Langsung (Live Chart)**: Menggunakan teknologi Laravel Livewire (`PresmaLiveChart`) bagi mempamerkan graf pemeringkatan hasil kutipan suara (voting tally) secara "real-time" di `/hasilvote`.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 4. Struktur Direktori Projek
+- `app/Http/Controllers/`: Pemproses interaksi web asas seperti pendaftaran (*AuthController*), pilihan (*MenuVoteController*, *PaslonController*), dan kemasukan undi (*VoteController*).
+- `app/Livewire/`: Mengandungi modul-modul interaktif *Livewire* seperti pengawalan pemaparan Live Chart pengundian.
+- `routes/web.php`: Fail tetapan bagi mengurus laluan pautan portal awam dan mengundi.
+- `composer.json`: Konfigurasi dependensi seperti `filament/filament` bagi kawalan belakang (backend administration).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 5. Panduan Pemasangan & Cara Menjalankan Projek
+Untuk menjalankan dan menguji sistem di komputer pelayan persendirian:
 
-## Learning Laravel
+1. **Persediaan Vendor & Pakej**:
+   ```bash
+   composer install
+   npm install
+   ```
+2. **Fail Persekitaran (.env)**:
+   Salin `env.example` ke `.env` dan konfigurasikan sistem pangkalan data anda (Contoh: isikan kelayakan MySQL).
+   ```bash
+   cp .env.example .env
+   ```
+3. **Penyelarasan Pangkalan Data**:
+   ```bash
+   php artisan key:generate
+   php artisan migrate
+   ```
+4. **Pembangunan Aset Tambahan & Server**:
+   Sediakan Filament (jika diperlukan) dan jalankan:
+   ```bash
+   npm run dev
+   php artisan serve
+   ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 6. Endpoint API / Skema Pangkalan Data
+Antara rute interaksi khusus bagi pengguna e-voting:
+- `GET /login`, `POST /login` : Sistem Pengesahan NPM/Pelajar
+- `GET /menuvote/{prodi}` : Menuju ke profil pengundian kategori prodi
+- `GET /vote/{jenis_pemilihan}` : Paparan calon bagi suatu jawatan
+- `POST /vote/{npm}` : Mengunci/menghantar (Submit) undian yang direkodkan ke DB.
+- `GET /hasilvote` : Halaman interaktif siaran graf hasil kutipan keputusan langsung.
